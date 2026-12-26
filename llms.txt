@@ -1,0 +1,34 @@
+# Metro 2033 Redux — World Texture Remaster Hub
+
+> Portable, GPU-agnostic, background-friendly 4K PBR world texture generation toolkit for Metro 2033 Redux.
+> Point Claude Code or any coding agent here to auto-find a local Metro 2033 Redux install (read-only), list world textures by level (excluding humans, monsters, weapons, UI, and particles), extract original maps, fetch CC0 scans, and generate 4K PBR textures.
+
+## Start Here (Agent Playbooks)
+- [AGENT.md](AGENT.md): Complete autonomous step-by-step instructions for Claude Code (setup, game discovery, level scanning, recipe authoring, eco background generation, packaging)
+- [GUIDE.md](GUIDE.md): Technical reference for the 5-step quilting/PBR pipeline, recipe DSL presets, output formats, and verified eco-mode benchmarks
+
+## Ready-to-Run Starter Bundle
+- [metro-world-textures-kit.tar.gz](metro-world-textures-kit.tar.gz): Complete sanitized, zero-PII starter kit (`tools/`, `world/`, `data/`, `requirements.txt`, `AGENT.md`, `GUIDE.md`)
+
+## Live Level & Progress Data (All 28 Levels, Excluding Humans & Monsters)
+- [data/levels.json](data/levels.json): Machine-readable 28-level catalog (772 unique world textures, 153 already covered, 619 remaining, 300 character/monster textures excluded, per-level area m^2, tile size in metres, shader)
+- [data/done_textures.txt](data/done_textures.txt): Canonical paths of the 126 textures already implemented in `world/recipes.py`
+- [data/manifest.json](data/manifest.json): File manifest for all raw source files under `code/`
+
+## Raw Source Code — Game Discovery & Extraction (`code/tools/`)
+- [code/requirements.txt](code/requirements.txt): Python dependencies (CPU core + optional CUDA/ROCm/MPS PyTorch)
+- [code/tools/find_game.py](code/tools/find_game.py): Cross-platform Metro 2033 Redux install detector (Linux/macOS/Windows Steam/Flatpak/GOG/Epic/env, read-only)
+- [code/tools/vfx.py](code/tools/vfx.py): Read-only `.vfx`/`.vfs` LZ4 dictionary archive reader (`ctypes` `liblz4` + `lz4.block` fallback)
+- [code/tools/mdl.py](code/tools/mdl.py): BC1/BC3/Crunch texture decoder (and mesh utilities)
+- [code/tools/level_textures.py](code/tools/level_textures.py): Level-by-level world texture extractor with automatic human/monster/weapon/UI exclusion and UV-scale area metrics
+
+## Raw Source Code — Optimized World Texture Pipeline (`code/world/`)
+- [code/world/backend.py](code/world/backend.py): GPU-agnostic PyTorch (CUDA/ROCm/MPS) + Numba CPU compute backend and Eco/Balanced/Fast background pacing controller
+- [code/world/wt.py](code/world/wt.py): Optimized 4K PBR world texture generator (packed 8-ch slice quilting, precomputed FFT energy, zero-im2col pyramid blur, parallel atomic PNG saving)
+- [code/world/batch.py](code/world/batch.py): Background-friendly batch runner (`--profile eco|balanced|fast`, `--resume`, `--pause-on-game`, `--shard`, Ctrl+C checkpointing)
+- [code/world/recipes.py](code/world/recipes.py): 126 battle-tested recipes and reusable CC0 material layer DSL
+- [code/world/fetch.py](code/world/fetch.py): Automatic CC0 scan downloader for both Poly Haven and ambientCG APIs
+- [code/world/keys.py](code/world/keys.py): Original texture analyzer (dominant LAB/sRGB key colours, tiling, alpha, gloss)
+- [code/world/look.py](code/world/look.py): Compact multi-texture before/after comparison strip builder
+- [code/world/page.py](code/world/page.py): Local before/after review gallery HTTP server
+- [code/world/list.txt](code/world/list.txt): Canonical texture list for the 126 starter recipes

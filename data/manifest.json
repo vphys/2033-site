@@ -1,0 +1,142 @@
+{
+  "tarball": "metro-world-textures-kit.tar.gz",
+  "tarball_bytes": 115881,
+  "files": [
+    {
+      "path": "AGENT.md",
+      "name": "AGENT.md",
+      "category": "docs",
+      "bytes": 8924,
+      "lines": 176,
+      "description": "Autonomous Claude Code playbook: setup, game discovery, level scanning, recipe authoring, eco generation, packaging"
+    },
+    {
+      "path": "GUIDE.md",
+      "name": "GUIDE.md",
+      "category": "docs",
+      "bytes": 9110,
+      "lines": 99,
+      "description": "5-step synthesis pipeline, recipe DSL presets, output formats, and verified 4K eco benchmarks"
+    },
+    {
+      "path": "llms.txt",
+      "name": "llms.txt",
+      "category": "docs",
+      "bytes": 3534,
+      "lines": 34,
+      "description": "Machine-readable LLM directory index of all docs, datasets, and source files"
+    },
+    {
+      "path": "code/requirements.txt",
+      "name": "requirements.txt",
+      "category": "tools",
+      "bytes": 565,
+      "lines": 12,
+      "description": "Minimal Python core dependencies + optional CUDA/ROCm/MPS PyTorch install lines"
+    },
+    {
+      "path": "code/tools/find_game.py",
+      "name": "find_game.py",
+      "category": "tools",
+      "bytes": 5999,
+      "lines": 187,
+      "description": "Cross-platform read-only Metro 2033 Redux detector (Linux/macOS/Windows Steam/Flatpak/GOG/Epic/env)"
+    },
+    {
+      "path": "code/tools/vfx.py",
+      "name": "vfx.py",
+      "category": "tools",
+      "bytes": 6754,
+      "lines": 201,
+      "description": "Read-only .vfx/.vfs LZ4 dictionary archive reader (ctypes liblz4 + Python lz4.block fallback)"
+    },
+    {
+      "path": "code/tools/mdl.py",
+      "name": "mdl.py",
+      "category": "tools",
+      "bytes": 2844,
+      "lines": 83,
+      "description": "BC1 (with 1-bit alpha), BC3, and Crunch texture decoder + mesh helpers"
+    },
+    {
+      "path": "code/tools/level_textures.py",
+      "name": "level_textures.py",
+      "category": "tools",
+      "bytes": 17300,
+      "lines": 523,
+      "description": "Scans all 28 levels to list world textures with area m^2 & tile metres (excludes humans, monsters, weapons, UI)"
+    },
+    {
+      "path": "code/world/backend.py",
+      "name": "backend.py",
+      "category": "world",
+      "bytes": 31141,
+      "lines": 770,
+      "description": "GPU-agnostic compute backend (NVIDIA CUDA / AMD ROCm / Apple MPS / Numba CPU) + Eco/Balanced/Fast pacing"
+    },
+    {
+      "path": "code/world/wt.py",
+      "name": "wt.py",
+      "category": "world",
+      "bytes": 46379,
+      "lines": 1049,
+      "description": "Optimized 4K PBR generator: packed 8-ch slice quilting, zero-im2col pyramid blur, streaming layers, parallel atomic save"
+    },
+    {
+      "path": "code/world/batch.py",
+      "name": "batch.py",
+      "category": "world",
+      "bytes": 6537,
+      "lines": 154,
+      "description": "Background-friendly batch runner (--profile eco|balanced|fast, --resume, --pause-on-game, --shard, Ctrl+C safe)"
+    },
+    {
+      "path": "code/world/recipes.py",
+      "name": "recipes.py",
+      "category": "world",
+      "bytes": 17766,
+      "lines": 206,
+      "description": "All 126 starter recipes and reusable CC0 material layer presets (C, CW, P, PM, R, ST, S, W, M, MO, RB)"
+    },
+    {
+      "path": "code/world/fetch.py",
+      "name": "fetch.py",
+      "category": "world",
+      "bytes": 7758,
+      "lines": 192,
+      "description": "Automatic CC0 scan downloader supporting both Poly Haven and ambientCG public APIs"
+    },
+    {
+      "path": "code/world/keys.py",
+      "name": "keys.py",
+      "category": "world",
+      "bytes": 2661,
+      "lines": 73,
+      "description": "Extracts & analyzes original textures (dominant LAB/sRGB key colors, tiling, alpha, gloss)"
+    },
+    {
+      "path": "code/world/look.py",
+      "name": "look.py",
+      "category": "world",
+      "bytes": 1521,
+      "lines": 47,
+      "description": "Builds compact side-by-side multi-texture review strips from preview.jpg files"
+    },
+    {
+      "path": "code/world/page.py",
+      "name": "page.py",
+      "category": "world",
+      "bytes": 3831,
+      "lines": 92,
+      "description": "Lightweight local HTTP review gallery server for generated textures (default port 8035)"
+    },
+    {
+      "path": "code/world/list.txt",
+      "name": "list.txt",
+      "category": "world",
+      "bytes": 2755,
+      "lines": 2,
+      "description": "Canonical paths of the 126 starter world texture recipes"
+    }
+  ]
+}

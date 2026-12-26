@@ -1,0 +1,12 @@
+# Core dependencies (works out of the box on CPU across Linux, macOS, Windows)
+numpy>=1.24
+opencv-python-headless>=4.8
+numba>=0.58
+texture2ddecoder>=1.0.5
+lz4>=4.3
+
+# Optional GPU acceleration (GPU-agnostic: install ONE PyTorch build matching your GPU)
+#   NVIDIA CUDA:  pip install torch --index-url https://download.pytorch.org/whl/cu124
+#   AMD ROCm:     pip install torch --index-url https://download.pytorch.org/whl/rocm6.2
+#   Apple MPS:    pip install torch
+# Without PyTorch installed, world/wt.py automatically uses the optimized Numba+OpenCV CPU backend.
