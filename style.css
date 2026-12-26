@@ -399,6 +399,10 @@ body.monocle .ws-section.ws-active {
   overflow-x: auto;
   white-space: pre;
 }
+#claude-prompt {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
 
 /* Tables */
 .table-wrap {
