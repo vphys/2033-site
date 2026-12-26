@@ -13,21 +13,20 @@
     ].join("\n");
   }
 
-  // Update prompt & bootstrap commands with live site URL
   const promptEl = document.getElementById("claude-prompt");
-  if (promptEl) promptEl.textContent = buildClaudePrompt();
+  if (promptEl && siteUrl.startsWith("http")) {
+    promptEl.textContent = buildClaudePrompt();
+  }
   const bootEl = document.getElementById("bootstrap-cmd");
   if (bootEl && siteUrl.startsWith("http")) {
-    bootEl.textContent = bootEl.textContent.replace("<SITE_URL>/", siteUrl);
+    bootEl.textContent = bootEl.textContent
+      .replace("<SITE_URL>/", siteUrl)
+      .replace("https://vphys.github.io/2033-site/", siteUrl);
   }
 
   async function copyText(text, feedbackEl, label) {
     try {
       await navigator.clipboard.writeText(text);
-      if (feedbackEl) {
-        feedbackEl.textContent = label || "Copied to clipboard.";
-        setTimeout(() => { feedbackEl.textContent = ""; }, 2600);
-      }
     } catch {
       const ta = document.createElement("textarea");
       ta.value = text;
@@ -35,10 +34,10 @@
       ta.select();
       document.execCommand("copy");
       ta.remove();
-      if (feedbackEl) {
-        feedbackEl.textContent = label || "Copied to clipboard.";
-        setTimeout(() => { feedbackEl.textContent = ""; }, 2600);
-      }
+    }
+    if (feedbackEl) {
+      feedbackEl.textContent = label || "$ copied to clipboard";
+      setTimeout(() => { feedbackEl.textContent = ""; }, 2600);
     }
   }
 
@@ -46,7 +45,7 @@
   const copyFeedback = document.getElementById("copy-feedback");
   if (copyPromptBtn) {
     copyPromptBtn.addEventListener("click", () => {
-      copyText(buildClaudePrompt(), copyFeedback, "Copied Claude Code prompt with live site URL.");
+      copyText(buildClaudePrompt(), copyFeedback, "$ copied claude prompt with live site url");
     });
   }
 
@@ -56,9 +55,114 @@
       if (!target) return;
       copyText(target.textContent, null);
       const prev = btn.textContent;
-      btn.textContent = "Copied!";
-      setTimeout(() => { btn.textContent = prev; }, 1600);
+      btn.textContent = "[copied]";
+      setTimeout(() => { btn.textContent = prev; }, 1400);
     });
+  });
+
+  // ---- dwm bar: workspace tags, monocle toggle, keyboard shortcuts
+  const barTitleEl = document.getElementById("bar-title");
+  const barCountsEl = document.getElementById("bar-status-counts");
+  const layoutToggleEl = document.getElementById("layout-toggle");
+  const tagLinks = Array.from(document.querySelectorAll(".dwm-tag"));
+  const sections = Array.from(document.querySelectorAll(".ws-section"));
+
+  const TAG_LABELS = {
+    "1": "[1] init",
+    "2": "[2] eco",
+    "3": "[3] levels",
+    "4": "[4] extract",
+    "5": "[5] pbr",
+    "6": "[6] src",
+    "7": "[7] submit",
+  };
+
+  let activeTag = "1";
+
+  function setBarTitle(suffix) {
+    if (barTitleEl) {
+      barTitleEl.textContent = `metro2033-world-textures — ${suffix}`;
+    }
+  }
+
+  function setActiveTag(tag, scrollToTarget) {
+    activeTag = String(tag);
+    tagLinks.forEach((a) => {
+      a.classList.toggle("active", a.dataset.tag === activeTag);
+    });
+    sections.forEach((sec) => {
+      sec.classList.toggle("ws-active", sec.dataset.tag === activeTag);
+    });
+    setBarTitle(TAG_LABELS[activeTag] || `[${activeTag}]`);
+
+    if (scrollToTarget) {
+      if (document.body.classList.contains("monocle")) {
+        window.scrollTo({ top: 0 });
+      } else {
+        const targetLink = tagLinks.find((a) => a.dataset.tag === activeTag);
+        const href = targetLink?.getAttribute("href");
+        const target = href ? document.querySelector(href) : null;
+        if (target) target.scrollIntoView({ behavior: "auto", block: "start" });
+      }
+    }
+  }
+
+  function setMonocle(enabled) {
+    document.body.classList.toggle("monocle", enabled);
+    if (layoutToggleEl) {
+      layoutToggleEl.textContent = enabled ? "[M]" : "[]=";
+    }
+    setActiveTag(activeTag, enabled);
+  }
+
+  tagLinks.forEach((a) => {
+    a.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      setActiveTag(a.dataset.tag, true);
+    });
+  });
+
+  if (layoutToggleEl) {
+    layoutToggleEl.addEventListener("click", () => {
+      setMonocle(!document.body.classList.contains("monocle"));
+    });
+  }
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (document.body.classList.contains("monocle")) return;
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible?.target?.dataset?.tag && visible.target.dataset.tag !== activeTag) {
+          setActiveTag(visible.target.dataset.tag, false);
+        }
+      },
+      { rootMargin: "-30px 0px -55% 0px", threshold: [0.1, 0.35] }
+    );
+    sections.forEach((sec) => observer.observe(sec));
+  }
+
+  document.addEventListener("keydown", (ev) => {
+    if (ev.ctrlKey || ev.altKey || ev.metaKey) return;
+    const tag = ev.target?.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (ev.key >= "1" && ev.key <= "7") {
+      ev.preventDefault();
+      setActiveTag(ev.key, true);
+    } else if (ev.key === "m") {
+      ev.preventDefault();
+      setMonocle(true);
+    } else if (ev.key === "t") {
+      ev.preventDefault();
+      setMonocle(false);
+    } else if (ev.key === "/") {
+      ev.preventDefault();
+      setActiveTag("3", true);
+      const texSearch = document.getElementById("tex-search");
+      if (texSearch) texSearch.focus();
+    }
   });
 
   // ---- Interactive 28-Level World Texture Explorer
@@ -87,7 +191,7 @@
       btn.innerHTML = `
         <div class="level-btn-top">
           <span class="level-id">${lv.level}</span>
-          <span class="level-counts">${lv.done_count}/${lv.total_textures} · ${lv.remaining_count} left</span>
+          <span class="level-counts">${lv.done_count}/${lv.total_textures} (${lv.remaining_count})</span>
         </div>
         <div class="level-title-sm">${lv.title}</div>
         <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
@@ -96,6 +200,7 @@
         activeLevelId = lv.level;
         renderLevelList();
         renderLevelDetail();
+        setBarTitle(`[3] levels — ${lv.level}`);
       });
       levelListEl.appendChild(btn);
     });
@@ -108,7 +213,7 @@
     activeLevelId = lv.level;
     detailTitleEl.textContent = `${lv.level} — ${lv.title}`;
     detailMetaEl.textContent =
-      `${lv.total_textures} world textures (${lv.done_count} done, ${lv.remaining_count} remaining; ${lv.excluded_character_count} human/monster textures excluded on this map)`;
+      `${lv.total_textures} world (${lv.done_count} done, ${lv.remaining_count} todo; ${lv.excluded_character_count} human/monster excluded)`;
 
     const q = (texSearchEl?.value || "").trim().toLowerCase();
     const mode = texFilterEl?.value || "remaining";
@@ -120,7 +225,7 @@
     });
 
     if (!rows.length) {
-      texTbodyEl.innerHTML = `<tr><td colspan="7" class="muted">No matching textures in this view. Try switching the filter to "All world textures".</td></tr>`;
+      texTbodyEl.innerHTML = `<tr><td colspan="7" class="dim">no matching textures in this view (switch filter to "all world")</td></tr>`;
       return;
     }
 
@@ -130,20 +235,20 @@
       const cmd = t.done
         ? `python3 world/wt.py ${t.name} --n 4096 --profile eco`
         : `python3 world/keys.py ${t.tex}`;
-      const btnLabel = t.done ? "Copy wt.py" : "Copy keys.py";
+      const btnLabel = t.done ? "[wt.py]" : "[keys.py]";
       tr.innerHTML = `
-        <td><span class="badge ${t.done ? "badge-done" : "badge-todo"}">${t.done ? "DONE" : "TODO"}</span></td>
+        <td><span class="${t.done ? "tag-done" : "tag-todo"}">${t.done ? "[DONE]" : "[TODO]"}</span></td>
         <td><code>${t.tex}</code></td>
         <td class="num">${t.area_m2.toLocaleString(undefined, { maximumFractionDigits: 1 })}</td>
         <td class="num">${t.tile_m[0].toFixed(1)}×${t.tile_m[1].toFixed(1)}</td>
         <td class="num">${Math.round(t.flat * 100)}%</td>
-        <td class="muted">${t.shader}</td>
+        <td class="dim">${t.shader}</td>
         <td><button class="btn-mini" type="button">${btnLabel}</button></td>
       `;
       const actionBtn = tr.querySelector("button");
       actionBtn.addEventListener("click", () => {
         copyText(cmd);
-        actionBtn.textContent = "Copied!";
+        actionBtn.textContent = "[copied]";
         setTimeout(() => { actionBtn.textContent = btnLabel; }, 1400);
       });
       frag.appendChild(tr);
@@ -156,8 +261,8 @@
     copyLevelCmdBtn.addEventListener("click", () => {
       const mode = texFilterEl?.value === "remaining" ? " --remaining" : "";
       copyText(`python3 tools/level_textures.py ${activeLevelId}${mode}`);
-      copyLevelCmdBtn.textContent = "Copied!";
-      setTimeout(() => { copyLevelCmdBtn.textContent = "Copy CLI"; }, 1400);
+      copyLevelCmdBtn.textContent = "[copied]";
+      setTimeout(() => { copyLevelCmdBtn.textContent = "[copy cli]"; }, 1400);
     });
   }
 
@@ -179,14 +284,18 @@
       set("stat-remaining", s.remaining_unique);
       set("stat-done", s.done_unique);
       set("stat-excluded", s.excluded_character_textures_global);
+      if (barCountsEl) {
+        const total = s.done_unique + s.remaining_unique;
+        barCountsEl.textContent = `${s.done_unique}/${total} done | ${s.remaining_unique} todo`;
+      }
       renderLevelList();
       renderLevelDetail();
     })
     .catch((err) => {
-      if (detailMetaEl) detailMetaEl.textContent = "Could not load data/levels.json (" + err.message + "). Open via HTTP server (python3 -m http.server 8040).";
+      if (detailMetaEl) detailMetaEl.textContent = "Could not load data/levels.json (" + err.message + "). Serve via python3 -m http.server 8040.";
     });
 
-  // ---- Interactive Code Browser
+  // ---- Interactive Source Code Browser
   let manifest = null;
   let activeCat = "all";
   let activeFilePath = "code/world/backend.py";
@@ -209,23 +318,26 @@
         const a = document.createElement("a");
         a.href = f.path;
         a.className = "file-item" + (f.path === activeFilePath ? " active" : "");
-        a.innerHTML = `<span>${f.path}</span><small>${f.lines} lines · ${(f.bytes / 1024).toFixed(1)} KiB</small>`;
+        a.innerHTML = `<span>${f.path}</span><small>${f.lines}L · ${(f.bytes / 1024).toFixed(1)}K</small>`;
         a.addEventListener("click", (ev) => {
           ev.preventDefault();
-          loadFile(f);
+          loadFile(f, true);
         });
         fileListEl.appendChild(a);
       });
   }
 
-  function loadFile(entry) {
+  function loadFile(entry, fromClick) {
     activeFilePath = entry.path;
     renderFileList();
     viewerPathEl.textContent = entry.path;
-    viewerMetaEl.textContent = `${entry.lines} lines · ${(entry.bytes / 1024).toFixed(1)} KiB`;
+    viewerMetaEl.textContent = `${entry.lines}L · ${(entry.bytes / 1024).toFixed(1)}K`;
     viewerDescEl.textContent = entry.description;
     viewerRawEl.href = entry.path;
     viewerCodeEl.textContent = "Loading " + entry.path + "...";
+    if (fromClick) {
+      setBarTitle(`[6] src — ${entry.path}`);
+    }
     fetch(entry.path)
       .then((r) => (r.ok ? r.text() : Promise.reject(new Error("HTTP " + r.status))))
       .then((txt) => {
@@ -234,7 +346,7 @@
       })
       .catch((err) => {
         activeFileText = "";
-        viewerCodeEl.textContent = "Could not fetch " + entry.path + " (" + err.message + "). Serve via `python3 -m http.server 8040` or click Open Raw.";
+        viewerCodeEl.textContent = "Could not fetch " + entry.path + " (" + err.message + "). Serve via `python3 -m http.server 8040` or click [raw].";
       });
   }
 
@@ -251,8 +363,8 @@
     viewerCopyBtn.addEventListener("click", () => {
       if (!activeFileText) return;
       copyText(activeFileText);
-      viewerCopyBtn.textContent = "Copied!";
-      setTimeout(() => { viewerCopyBtn.textContent = "Copy File"; }, 1400);
+      viewerCopyBtn.textContent = "[copied]";
+      setTimeout(() => { viewerCopyBtn.textContent = "[copy]"; }, 1400);
     });
   }
 
@@ -262,9 +374,9 @@
       manifest = data;
       renderFileList();
       const initial = data.files.find((f) => f.path === activeFilePath) || data.files[0];
-      if (initial) loadFile(initial);
+      if (initial) loadFile(initial, false);
     })
     .catch(() => {
-      if (viewerCodeEl) viewerCodeEl.textContent = "Open via HTTP (`python3 -m http.server 8040`) to browse files inline, or click any link on the left.";
+      if (viewerCodeEl) viewerCodeEl.textContent = "Serve via HTTP (`python3 -m http.server 8040`) to browse files inline, or click any file on the left.";
     });
 })();

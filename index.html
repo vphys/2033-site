@@ -3,115 +3,117 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Metro 2033 Redux — World Texture Remaster Hub</title>
+  <title>metro2033-world-textures — dwm/suckless contributor hub</title>
   <meta name="description" content="Point Claude Code here to find your Metro 2033 Redux install, list world textures by level (excluding humans & monsters), and generate 4K PBR textures with an optimized, GPU-agnostic, eco background pipeline.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true">M33</span>
-        <div>
-          <div class="brand-title">Metro 2033 World Textures</div>
-          <div class="brand-sub">GPU-Agnostic · Eco Background · Read-Only Extractor</div>
-        </div>
-      </div>
-      <nav class="nav">
-        <a href="#quickstart">Agent Setup</a>
-        <a href="#eco">Eco Mode</a>
-        <a href="#levels">28 Levels</a>
-        <a href="#extraction">Extraction</a>
-        <a href="#pipeline">4K PBR Pipeline</a>
-        <a href="#code">Source Code</a>
-        <a class="nav-pill" href="AGENT.md">AGENT.md</a>
-        <a class="nav-pill" href="llms.txt">llms.txt</a>
-      </nav>
+  <header class="dwm-bar">
+    <nav class="dwm-tags" aria-label="Workspace tags">
+      <a class="dwm-tag active" href="#quickstart" data-tag="1">1:init</a>
+      <a class="dwm-tag" href="#eco" data-tag="2">2:eco</a>
+      <a class="dwm-tag" href="#levels" data-tag="3">3:levels</a>
+      <a class="dwm-tag" href="#extraction" data-tag="4">4:extract</a>
+      <a class="dwm-tag" href="#pipeline" data-tag="5">5:pbr</a>
+      <a class="dwm-tag" href="#code" data-tag="6">6:src</a>
+      <a class="dwm-tag" href="#contribute" data-tag="7">7:submit</a>
+    </nav>
+    <button id="layout-toggle" class="dwm-layout" type="button" title="Toggle tiled []= vs monocle [M] (keys: t / m)">[]=</button>
+    <div id="bar-title" class="dwm-title">metro2033-world-textures — [1] init</div>
+    <div class="dwm-status">
+      <span id="bar-status-counts">153/772 done | 619 todo</span>
+      <span class="sep">|</span>
+      <span class="hide-sm">eco 58C</span>
+      <span class="sep hide-sm">|</span>
+      <a href="AGENT.md">AGENT.md</a>
+      <span class="sep">|</span>
+      <a href="llms.txt">llms.txt</a>
+      <span class="sep">|</span>
+      <a href="metro-world-textures-kit.tar.gz" download>kit.tar.gz</a>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow">Open Contributor Kit · Zero Game Files Distributed</div>
-          <h1>Point Claude at your copy of Metro 2033 Redux and generate 4K PBR world textures in the background.</h1>
-          <p class="lead">
-            Everything an AI coding agent needs in one place: cross-platform read-only Steam/GOG/Epic game detection,
-            per-level world surface discovery (<strong>excluding humans, monsters, weapons, UI, and particles</strong>),
-            CC0 Poly Haven &amp; ambientCG scan fetching, and an optimized <strong>CUDA / ROCm / Apple MPS / Numba CPU</strong>
-            synthesis engine tuned to run quietly in <strong>Eco Mode</strong> while you use your PC.
-          </p>
-          <div class="hero-actions">
-            <button id="copy-prompt-btn" class="btn btn-primary" type="button">Copy Claude Prompt</button>
-            <a class="btn btn-secondary" href="metro-world-textures-kit.tar.gz" download>Download Kit (.tar.gz)</a>
-            <a class="btn btn-ghost" href="AGENT.md">Read AGENT.md</a>
-            <a class="btn btn-ghost" href="GUIDE.md">Read GUIDE.md</a>
+  <main class="workspace">
+    <section id="overview" class="ws-section ws-active" data-tag="1" data-label="[1] init">
+      <div class="tile-overview">
+        <div class="win">
+          <div class="win-bar">
+            <span class="win-title">st — metro2033-world-textures(1)</span>
+            <span class="win-meta">read-only · zero game files distributed</span>
           </div>
-          <div id="copy-feedback" class="copy-feedback" aria-live="polite"></div>
+          <div class="win-body man-body">
+            <div class="man-row">
+              <span class="man-key">NAME</span>
+              <span class="man-val"><strong>metro2033-world-textures</strong> — read-only Metro 2033 Redux world surface extractor &amp; 4K PBR eco generator</span>
+            </div>
+            <div class="man-row">
+              <span class="man-key">SYNOPSIS</span>
+              <span class="man-val">
+                Point Claude Code (or any agent) at your local Steam/GOG/Epic install to discover per-level world surfaces
+                (<strong>excluding humans, monsters, weapons, UI, and particles</strong>), fetch CC0 Poly Haven &amp; ambientCG scans,
+                and synthesize 4K PBR textures on <strong>CUDA / ROCm / Apple MPS / Numba CPU</strong> quietly in <strong>--profile eco</strong>.
+              </span>
+            </div>
+            <div class="man-row">
+              <span class="man-key">ACTIONS</span>
+              <div class="man-val action-row">
+                <button id="copy-prompt-btn" class="cmd-btn cmd-btn-sel" type="button">[copy claude prompt]</button>
+                <a class="cmd-btn" href="metro-world-textures-kit.tar.gz" download>[download kit.tar.gz]</a>
+                <a class="cmd-btn" href="AGENT.md">[AGENT.md]</a>
+                <a class="cmd-btn" href="GUIDE.md">[GUIDE.md]</a>
+                <a class="cmd-btn" href="llms.txt">[llms.txt]</a>
+              </div>
+            </div>
+            <div id="copy-feedback" class="copy-feedback" aria-live="polite"></div>
+          </div>
         </div>
 
-        <aside class="stats-panel" aria-label="Project metrics">
-          <div class="stat-card">
-            <div class="stat-val" id="stat-levels">28</div>
-            <div class="stat-label">Campaign &amp; Menu Levels Indexed</div>
+        <aside class="win" aria-label="Project metrics">
+          <div class="win-bar">
+            <span class="win-title">status — catalog &amp; eco benchmarks</span>
+            <span class="win-meta">4096x4096 PBR</span>
           </div>
-          <div class="stat-card">
-            <div class="stat-val accent-teal" id="stat-remaining">619</div>
-            <div class="stat-label">Remaining World Textures to Build</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-val accent-amber" id="stat-done">153</div>
-            <div class="stat-label">Covered by 126 Starter Recipes + Aliases</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-val" id="stat-excluded">300</div>
-            <div class="stat-label">Human &amp; Monster Textures Auto-Excluded</div>
-          </div>
-          <div class="stat-wide">
-            <div class="stat-mini-row">
-              <span>4K GPU Eco (45% duty)</span>
-              <strong>16.2–16.8 s · 58 °C peak · 3.0 GB VRAM</strong>
-            </div>
-            <div class="stat-mini-row">
-              <span>4K CPU-Only Eco (4 thr)</span>
-              <strong>21.5–26.9 s · nice 19 · 3.6 GB RAM</strong>
-            </div>
-            <div class="stat-mini-row">
-              <span>Colour Accuracy vs Stock</span>
-              <strong>1.04–1.93 / 255 mean drift</strong>
-            </div>
-          </div>
+          <table class="kv-table">
+            <tbody>
+              <tr><th>levels</th><td><strong id="stat-levels">28</strong> <span class="dim">(campaign + menu)</span></td></tr>
+              <tr><th>remaining</th><td><strong id="stat-remaining" class="fg-yellow">619</strong> <span class="dim">world textures todo</span></td></tr>
+              <tr><th>done</th><td><strong id="stat-done" class="fg-green">153</strong> <span class="dim">(126 starter recipes + aliases)</span></td></tr>
+              <tr><th>excluded</th><td><strong id="stat-excluded">300</strong> <span class="dim">(act/, mutants, ui, wpn)</span></td></tr>
+              <tr><th>gpu eco</th><td>16.2–16.8 s | 58 C peak | 3.0 GB VRAM</td></tr>
+              <tr><th>cpu eco</th><td>21.5–26.9 s | nice 19 | 3.6 GB RAM</td></tr>
+              <tr><th>drift</th><td>1.04–1.93 / 255 mean vs stock</td></tr>
+              <tr><th>keys</th><td class="dim">1-7 tags | m monocle | t tiled | / filter</td></tr>
+            </tbody>
+          </table>
         </aside>
       </div>
     </section>
 
-    <section id="quickstart" class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>1. Point Your Agent Here (Quick Start)</h2>
-          <p>Paste this prompt straight into Claude Code (or any agent with terminal + web access). The site exposes plain Markdown endpoints (<a href="AGENT.md">AGENT.md</a>, <a href="GUIDE.md">GUIDE.md</a>, <a href="llms.txt">llms.txt</a>) and raw code under <a href="#code"><code>code/</code></a> so agents need zero JavaScript.</p>
-        </div>
+    <section id="quickstart" class="ws-section ws-active" data-tag="1" data-label="[1] init">
+      <div class="ws-head">
+        <h2>[1] init — point your agent here</h2>
+        <p>Plain Markdown endpoints (<a href="AGENT.md">AGENT.md</a>, <a href="GUIDE.md">GUIDE.md</a>, <a href="llms.txt">llms.txt</a>) and raw source under <a href="#code"><code>code/</code></a> require zero JavaScript.</p>
+      </div>
 
-        <div class="two-col">
-          <div class="card">
-            <div class="card-bar">
-              <span class="card-title">Prompt to Give Claude Code</span>
-              <button class="btn-mini copy-btn" data-copy-target="claude-prompt" type="button">Copy</button>
-            </div>
-            <pre id="claude-prompt" class="code-block">Read https://vphys.github.io/2033-site/AGENT.md and https://vphys.github.io/2033-site/GUIDE.md, download https://vphys.github.io/2033-site/metro-world-textures-kit.tar.gz, and follow the playbook:
+      <div class="tile-2">
+        <div class="win">
+          <div class="win-bar">
+            <span class="win-title">prompt — claude-code</span>
+            <button class="btn-mini copy-btn" data-copy-target="claude-prompt" type="button">[copy]</button>
+          </div>
+          <pre id="claude-prompt" class="code-block">Read https://vphys.github.io/2033-site/AGENT.md and https://vphys.github.io/2033-site/GUIDE.md, download https://vphys.github.io/2033-site/metro-world-textures-kit.tar.gz, and follow the playbook:
 1. Run tools/find_game.py to locate my Metro 2033 Redux install (strictly read-only).
 2. Run tools/level_textures.py --list-levels and pick remaining high-area world textures for level l02_exhibition (excluding humans/monsters).
 3. Fetch the CC0 scans with world/fetch.py --all-recipes.
 4. Analyze each target with world/keys.py, write clean recipes in world/recipes.py, preview at 2K (--n 2048 --show), visually inspect preview.jpg, and once approved generate 4K outputs using --profile eco so my PC stays quiet and responsive.</pre>
-          </div>
+        </div>
 
-          <div class="card">
-            <div class="card-bar">
-              <span class="card-title">Terminal Bootstrap (Linux / macOS / Windows)</span>
-              <button class="btn-mini copy-btn" data-copy-target="bootstrap-cmd" type="button">Copy</button>
-            </div>
-            <pre id="bootstrap-cmd" class="code-block"># 1. Download and unpack the zero-PII starter kit
+        <div class="win">
+          <div class="win-bar">
+            <span class="win-title">sh — bootstrap (linux / macos / windows)</span>
+            <button class="btn-mini copy-btn" data-copy-target="bootstrap-cmd" type="button">[copy]</button>
+          </div>
+          <pre id="bootstrap-cmd" class="code-block"># 1. Download and unpack the zero-PII starter kit
 curl -fsSLO https://vphys.github.io/2033-site/metro-world-textures-kit.tar.gz
 tar -xzf metro-world-textures-kit.tar.gz
 cd metro-world-textures-kit
@@ -129,154 +131,165 @@ pip install -r requirements.txt
 python3 tools/find_game.py --json
 python3 tools/level_textures.py --list-levels
 python3 world/fetch.py --all-recipes</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="eco" class="ws-section" data-tag="2" data-label="[2] eco">
+      <div class="ws-head">
+        <h2>[2] eco — background pacing &amp; gpu-agnostic compute</h2>
+        <p>Defaults to <code>--profile eco</code> so synthesis runs quietly in the background. Identical pure-PyTorch or Numba math on every vendor — zero HIP/CUDA C compilers required.</p>
+      </div>
+
+      <div class="tile-2">
+        <div class="win">
+          <div class="win-bar">
+            <span class="win-title">profiles — default: --profile eco</span>
+            <span class="win-meta">atomic .tmp -&gt; rename</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Profile</th>
+                  <th>OS / I/O</th>
+                  <th>CPU Cap</th>
+                  <th>GPU Duty</th>
+                  <th class="num">Cool</th>
+                  <th class="num">Temp</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-sel">
+                  <td><code>eco</code> <span class="fg-green">[def]</span></td>
+                  <td><code>nice 19</code> / <code>ionice -c 3</code></td>
+                  <td>&le;35% (max 4)</td>
+                  <td>45% yield</td>
+                  <td class="num">2.0 s</td>
+                  <td class="num">72 C</td>
+                </tr>
+                <tr>
+                  <td><code>balanced</code></td>
+                  <td><code>nice 10</code></td>
+                  <td>&le;55% (max 8)</td>
+                  <td>72% yield</td>
+                  <td class="num">0.5 s</td>
+                  <td class="num">78 C</td>
+                </tr>
+                <tr>
+                  <td><code>fast</code></td>
+                  <td><code>nice 5</code></td>
+                  <td>&le;80% (max 16)</td>
+                  <td>95%</td>
+                  <td class="num">0.0 s</td>
+                  <td class="num">84 C</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="win-foot">
+            Overrides: <code>--threads</code>, <code>--gpu-duty</code>, <code>--cooldown</code>, <code>--max-temp</code>, <code>--pause-on-game</code>, <code>--resume</code>. Safe on <code>Ctrl+C</code>.
+          </div>
+        </div>
+
+        <div class="win">
+          <div class="win-bar">
+            <span class="win-title">backends — world/backend.py</span>
+            <span class="win-meta">zero vendor compilers</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Hardware</th>
+                  <th>Flag</th>
+                  <th>Implementation</th>
+                  <th class="num">4K Eco</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>NVIDIA GPU</td>
+                  <td><code>--device auto|cuda</code></td>
+                  <td>Pure PyTorch ops (no nvrtc)</td>
+                  <td class="num">~12–18 s</td>
+                </tr>
+                <tr>
+                  <td>AMD GPU (Linux)</td>
+                  <td><code>--device auto|rocm</code></td>
+                  <td>Pure PyTorch ROCm (58 C peak)</td>
+                  <td class="num">16.2–16.8 s*</td>
+                </tr>
+                <tr>
+                  <td>Apple Silicon</td>
+                  <td><code>--device auto|mps</code></td>
+                  <td>PyTorch MPS (fp32/fp16 safe)</td>
+                  <td class="num">~16–25 s</td>
+                </tr>
+                <tr>
+                  <td>Any CPU</td>
+                  <td><code>--device cpu</code></td>
+                  <td>Numba <code>@njit</code> + OpenCV (no torch)</td>
+                  <td class="num">21.5–26.9 s*</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="win-foot">
+            *Measured on <code>concrete_beton_floor</code> &amp; <code>concrete_beton_snow</code> at 4096×4096, 4 threads, <code>nice 19</code>, 45% GPU duty, drift 1.04–1.93 / 255.
           </div>
         </div>
       </div>
     </section>
 
-    <section id="eco" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <h2>2. Background-Friendly Eco Mode &amp; GPU-Agnostic Engine</h2>
-          <p>Earlier private scripts ran flat-out at 100% CPU/GPU and 8+ GB RAM. This contributor build defaults to <strong><code>--profile eco</code></strong> and runs identical pure-PyTorch or Numba math on every platform — no vendor-specific HIP or CUDA C compilers required.</p>
-        </div>
-
-        <div class="two-col">
-          <div class="card">
-            <div class="card-bar"><span class="card-title">Power Profiles (Default: <code>eco</code>)</span></div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Profile</th>
-                    <th>OS / I/O Priority</th>
-                    <th>CPU Cap</th>
-                    <th>GPU Duty</th>
-                    <th>Cooldown</th>
-                    <th>Temp Cap</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr class="row-highlight">
-                    <td><code>eco</code> <em>(default)</em></td>
-                    <td><code>nice 19</code> + <code>ionice -c 3</code></td>
-                    <td>≤35% (max 4)</td>
-                    <td>45% yield</td>
-                    <td>2.0 s</td>
-                    <td>72 °C</td>
-                  </tr>
-                  <tr>
-                    <td><code>balanced</code></td>
-                    <td><code>nice 10</code></td>
-                    <td>≤55% (max 8)</td>
-                    <td>72% yield</td>
-                    <td>0.5 s</td>
-                    <td>78 °C</td>
-                  </tr>
-                  <tr>
-                    <td><code>fast</code></td>
-                    <td><code>nice 5</code></td>
-                    <td>≤80% (max 16)</td>
-                    <td>95%</td>
-                    <td>0.0 s</td>
-                    <td>84 °C</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="card-note">
-              Every knob is individually overridable (<code>--threads</code>, <code>--gpu-duty</code>, <code>--cooldown</code>, <code>--max-temp</code>, <code>--pause-on-game</code>, <code>--resume</code>). Atomic <code>.tmp</code> &rarr; rename writes guarantee <code>Ctrl+C</code> never leaves corrupted PNGs.
-            </p>
-          </div>
-
-          <div class="card">
-            <div class="card-bar"><span class="card-title">GPU-Agnostic Compute Backends (<code>world/backend.py</code>)</span></div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Hardware</th>
-                    <th>Flag</th>
-                    <th>Implementation</th>
-                    <th>4K Eco Speed</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>NVIDIA GPU</strong></td>
-                    <td><code>--device auto</code> / <code>cuda</code></td>
-                    <td>Pure PyTorch tensor ops (zero nvrtc)</td>
-                    <td>~12–18 s</td>
-                  </tr>
-                  <tr>
-                    <td><strong>AMD GPU (Linux)</strong></td>
-                    <td><code>--device auto</code> / <code>rocm</code></td>
-                    <td>Pure PyTorch ROCm (zero hiprtc, 58 °C peak)</td>
-                    <td>16.2–16.8 s*</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Apple Silicon</strong></td>
-                    <td><code>--device auto</code> / <code>mps</code></td>
-                    <td>PyTorch MPS (float32/float16 safe)</td>
-                    <td>~16–25 s</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Any CPU</strong></td>
-                    <td><code>--device cpu</code></td>
-                    <td>Fused Numba <code>@njit</code> + OpenCV (zero PyTorch)</td>
-                    <td>21.5–26.9 s*</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="card-note">
-              *Measured directly on <code>concrete_beton_floor</code> (1-layer) &amp; <code>concrete_beton_snow</code> (2-layer) at 4096×4096 with 4 CPU threads, <code>nice 19</code>, 45% GPU duty, and <code>colour_off</code> 1.04–1.93 / 255.
-            </p>
-          </div>
-        </div>
+    <section id="levels" class="ws-section" data-tag="3" data-label="[3] levels">
+      <div class="ws-head">
+        <h2>[3] levels — 28-level world texture explorer</h2>
+        <p>
+          Parsed from <code>content/maps/2033/*/level</code> + <code>.geom_pc</code>. Shows visible area (m²), physical tile repeat (m), orientation, and shader.
+          Humans/monsters (<code>act/</code>, <code>act34/</code>, corpses, skeletons, mutants), weapons, UI, and particles are auto-excluded.
+        </p>
       </div>
-    </section>
 
-    <section id="levels" class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>3. World Texture Explorer by Level (28 Levels · Humans &amp; Monsters Excluded)</h2>
-          <p>
-            Generated directly from Metro 2033 Redux's level geometry (<code>content/maps/2033/*/level</code> + <code>.geom_pc</code>).
-            Every entry shows its real visible surface area ($m^2$), physical repeat width in metres (<code>m</code>), floor/wall orientation, and shader.
-            Human &amp; monster textures (<code>act/</code>, <code>act34/</code>, corpses, skeletons, mutants), weapons, HUD/UI, and particles are automatically filtered out.
-            Raw JSON: <a href="data/levels.json"><code>data/levels.json</code></a> · Done list: <a href="data/done_textures.txt"><code>data/done_textures.txt</code></a>.
-          </p>
+      <div class="win explorer-win">
+        <div class="win-bar">
+          <span class="win-title">levels — 28 maps (humans &amp; monsters excluded)</span>
+          <div class="win-actions">
+            <a class="btn-mini" href="data/levels.json">[levels.json]</a>
+            <a class="btn-mini" href="data/done_textures.txt">[done_textures.txt]</a>
+          </div>
         </div>
 
         <div class="explorer-shell">
           <div class="level-sidebar">
-            <div class="sidebar-head">
-              <strong>Select Level (28)</strong>
-              <input id="level-search" type="search" placeholder="Filter levels..." aria-label="Filter levels">
+            <div class="dmenu-bar">
+              <label class="dmenu-prompt" for="level-search">lvl:</label>
+              <input id="level-search" type="search" placeholder="filter 28 levels..." aria-label="Filter levels">
             </div>
             <div id="level-list" class="level-list">
-              <!-- Populated by app.js; static summary fallback below for non-JS readers -->
               <noscript>
-                <p class="card-note">JavaScript is disabled. Inspect <a href="data/levels.json">data/levels.json</a> or run <code>python3 tools/level_textures.py --list-levels</code>.</p>
+                <div class="win-foot">JS disabled. Read <a href="data/levels.json">data/levels.json</a> or run <code>python3 tools/level_textures.py --list-levels</code>.</div>
               </noscript>
             </div>
           </div>
 
           <div class="level-detail">
             <div class="detail-header">
-              <div>
+              <div class="detail-info">
                 <h3 id="detail-title">l02_exhibition — Exhibition (VDNKh)</h3>
-                <div id="detail-meta" class="detail-meta">Loading real 28-level catalog from data/levels.json...</div>
+                <div id="detail-meta" class="detail-meta">Loading 28-level catalog from data/levels.json...</div>
               </div>
               <div class="detail-controls">
-                <input id="tex-search" type="search" placeholder="Search texture or folder..." aria-label="Search textures">
+                <div class="dmenu-inline">
+                  <label class="dmenu-prompt" for="tex-search">/</label>
+                  <input id="tex-search" type="search" placeholder="filter texture or shader..." aria-label="Search textures">
+                </div>
                 <select id="tex-filter" aria-label="Filter status">
-                  <option value="remaining" selected>Remaining (TODO)</option>
-                  <option value="all">All world textures</option>
-                  <option value="done">Already done</option>
+                  <option value="remaining" selected>todo only</option>
+                  <option value="all">all world</option>
+                  <option value="done">done only</option>
                 </select>
-                <button id="copy-level-cmd" class="btn-mini" type="button">Copy CLI</button>
+                <button id="copy-level-cmd" class="btn-mini" type="button">[copy cli]</button>
               </div>
             </div>
 
@@ -284,146 +297,138 @@ python3 world/fetch.py --all-recipes</pre>
               <table>
                 <thead>
                   <tr>
-                    <th>Status</th>
+                    <th>St</th>
                     <th>Game Texture Path</th>
                     <th class="num">Area m²</th>
                     <th class="num">Tile (m)</th>
                     <th class="num">Flat</th>
                     <th>Shader</th>
-                    <th>Action</th>
+                    <th>Cmd</th>
                   </tr>
                 </thead>
                 <tbody id="tex-tbody">
                   <tr>
-                    <td colspan="7" class="muted">Loading textures... (Non-JS agents: read <a href="data/levels.json">data/levels.json</a> directly.)</td>
+                    <td colspan="7" class="dim">Loading textures... (Non-JS agents: read <a href="data/levels.json">data/levels.json</a> directly.)</td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </div>
         </div>
+      </div>
 
-        <details class="static-fallback">
-          <summary>Static 28-Level Summary Table (Plain HTML — Readable Without JavaScript)</summary>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Level ID</th><th>Chapter</th><th>World Textures</th><th>Done</th><th>Remaining</th><th>CLI Command</th></tr>
-              </thead>
-              <tbody>
-                <tr><td><code>000</code></td><td>Main Menu</td><td>45</td><td>8</td><td>37</td><td><code>python3 tools/level_textures.py 000 --remaining</code></td></tr>
-                <tr><td><code>l00_intro</code></td><td>Prologue</td><td>131</td><td>131</td><td>0</td><td><code>python3 tools/level_textures.py l00_intro</code></td></tr>
-                <tr><td><code>l01_hunter</code></td><td>Hunter</td><td>96</td><td>26</td><td>70</td><td><code>python3 tools/level_textures.py l01_hunter --remaining</code></td></tr>
-                <tr><td><code>l02_exhibition</code></td><td>Exhibition (VDNKh)</td><td>87</td><td>32</td><td>55</td><td><code>python3 tools/level_textures.py l02_exhibition --remaining</code></td></tr>
-                <tr><td><code>l03_chase</code></td><td>Chase</td><td>68</td><td>23</td><td>45</td><td><code>python3 tools/level_textures.py l03_chase --remaining</code></td></tr>
-                <tr><td><code>l04_riga</code></td><td>Riga</td><td>59</td><td>18</td><td>41</td><td><code>python3 tools/level_textures.py l04_riga --remaining</code></td></tr>
-                <tr><td><code>l05_lost_tunnel</code></td><td>Lost Tunnel</td><td>156</td><td>50</td><td>106</td><td><code>python3 tools/level_textures.py l05_lost_tunnel --remaining</code></td></tr>
-                <tr><td><code>l08_market</code></td><td>Market</td><td>78</td><td>26</td><td>52</td><td><code>python3 tools/level_textures.py l08_market --remaining</code></td></tr>
-                <tr><td><code>l09_dead_city_1</code></td><td>Dead City</td><td>146</td><td>34</td><td>112</td><td><code>python3 tools/level_textures.py l09_dead_city_1 --remaining</code></td></tr>
-                <tr><td><code>l11_dry</code></td><td>Dry Station</td><td>76</td><td>23</td><td>53</td><td><code>python3 tools/level_textures.py l11_dry --remaining</code></td></tr>
-                <tr><td><code>l12_ghosts</code></td><td>Ghosts</td><td>124</td><td>41</td><td>83</td><td><code>python3 tools/level_textures.py l12_ghosts --remaining</code></td></tr>
-                <tr><td><code>l14_cursed</code></td><td>Cursed</td><td>48</td><td>15</td><td>33</td><td><code>python3 tools/level_textures.py l14_cursed --remaining</code></td></tr>
-                <tr><td><code>l15_armory</code></td><td>Armory</td><td>69</td><td>26</td><td>43</td><td><code>python3 tools/level_textures.py l15_armory --remaining</code></td></tr>
-                <tr><td><code>l16_frontline</code></td><td>Frontline</td><td>106</td><td>42</td><td>64</td><td><code>python3 tools/level_textures.py l16_frontline --remaining</code></td></tr>
-                <tr><td><code>l17_trolley_combat</code></td><td>Trolley Combat</td><td>79</td><td>24</td><td>55</td><td><code>python3 tools/level_textures.py l17_trolley_combat --remaining</code></td></tr>
-                <tr><td><code>l18_depot</code></td><td>Depot</td><td>55</td><td>14</td><td>41</td><td><code>python3 tools/level_textures.py l18_depot --remaining</code></td></tr>
-                <tr><td><code>l19_defence</code></td><td>Defense</td><td>160</td><td>45</td><td>115</td><td><code>python3 tools/level_textures.py l19_defence --remaining</code></td></tr>
-                <tr><td><code>l21_nazi_outpost</code></td><td>Outpost</td><td>96</td><td>26</td><td>70</td><td><code>python3 tools/level_textures.py l21_nazi_outpost --remaining</code></td></tr>
-                <tr><td><code>l22_black</code></td><td>Black Station</td><td>163</td><td>47</td><td>116</td><td><code>python3 tools/level_textures.py l22_black --remaining</code></td></tr>
-                <tr><td><code>l23_polis</code></td><td>Polis</td><td>97</td><td>33</td><td>64</td><td><code>python3 tools/level_textures.py l23_polis --remaining</code></td></tr>
-                <tr><td><code>l24_alley</code></td><td>Alley</td><td>189</td><td>43</td><td>146</td><td><code>python3 tools/level_textures.py l24_alley --remaining</code></td></tr>
-                <tr><td><code>l26_depository</code></td><td>Depository (Library)</td><td>135</td><td>39</td><td>96</td><td><code>python3 tools/level_textures.py l26_depository --remaining</code></td></tr>
-                <tr><td><code>l27_archives</code></td><td>Archives</td><td>76</td><td>25</td><td>51</td><td><code>python3 tools/level_textures.py l27_archives --remaining</code></td></tr>
-                <tr><td><code>l28_driving</code></td><td>Driving to Sparta</td><td>123</td><td>26</td><td>97</td><td><code>python3 tools/level_textures.py l28_driving --remaining</code></td></tr>
-                <tr><td><code>l30_darkstar</code></td><td>Dark Star (D6 Approach)</td><td>32</td><td>10</td><td>22</td><td><code>python3 tools/level_textures.py l30_darkstar --remaining</code></td></tr>
-                <tr><td><code>l32_cave</code></td><td>Biomass Cave</td><td>136</td><td>48</td><td>88</td><td><code>python3 tools/level_textures.py l32_cave --remaining</code></td></tr>
-                <tr><td><code>l33_d6</code></td><td>D6</td><td>63</td><td>23</td><td>40</td><td><code>python3 tools/level_textures.py l33_d6 --remaining</code></td></tr>
-                <tr><td><code>l36_ostankino</code></td><td>Ostankino Tower</td><td>119</td><td>81</td><td>38</td><td><code>python3 tools/level_textures.py l36_ostankino --remaining</code></td></tr>
-              </tbody>
-            </table>
+      <details class="win static-fallback">
+        <summary>+ static 28-level index (plain html, readable without javascript)</summary>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Level ID</th><th>Chapter</th><th class="num">World</th><th class="num">Done</th><th class="num">Todo</th><th>CLI Command</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>000</code></td><td>Main Menu</td><td class="num">45</td><td class="num">8</td><td class="num">37</td><td><code>python3 tools/level_textures.py 000 --remaining</code></td></tr>
+              <tr><td><code>l00_intro</code></td><td>Prologue</td><td class="num">131</td><td class="num">131</td><td class="num">0</td><td><code>python3 tools/level_textures.py l00_intro</code></td></tr>
+              <tr><td><code>l01_hunter</code></td><td>Hunter</td><td class="num">96</td><td class="num">26</td><td class="num">70</td><td><code>python3 tools/level_textures.py l01_hunter --remaining</code></td></tr>
+              <tr><td><code>l02_exhibition</code></td><td>Exhibition (VDNKh)</td><td class="num">87</td><td class="num">32</td><td class="num">55</td><td><code>python3 tools/level_textures.py l02_exhibition --remaining</code></td></tr>
+              <tr><td><code>l03_chase</code></td><td>Chase</td><td class="num">68</td><td class="num">23</td><td class="num">45</td><td><code>python3 tools/level_textures.py l03_chase --remaining</code></td></tr>
+              <tr><td><code>l04_riga</code></td><td>Riga</td><td class="num">59</td><td class="num">18</td><td class="num">41</td><td><code>python3 tools/level_textures.py l04_riga --remaining</code></td></tr>
+              <tr><td><code>l05_lost_tunnel</code></td><td>Lost Tunnel</td><td class="num">156</td><td class="num">50</td><td class="num">106</td><td><code>python3 tools/level_textures.py l05_lost_tunnel --remaining</code></td></tr>
+              <tr><td><code>l08_market</code></td><td>Market</td><td class="num">78</td><td class="num">26</td><td class="num">52</td><td><code>python3 tools/level_textures.py l08_market --remaining</code></td></tr>
+              <tr><td><code>l09_dead_city_1</code></td><td>Dead City</td><td class="num">146</td><td class="num">34</td><td class="num">112</td><td><code>python3 tools/level_textures.py l09_dead_city_1 --remaining</code></td></tr>
+              <tr><td><code>l11_dry</code></td><td>Dry Station</td><td class="num">76</td><td class="num">23</td><td class="num">53</td><td><code>python3 tools/level_textures.py l11_dry --remaining</code></td></tr>
+              <tr><td><code>l12_ghosts</code></td><td>Ghosts</td><td class="num">124</td><td class="num">41</td><td class="num">83</td><td><code>python3 tools/level_textures.py l12_ghosts --remaining</code></td></tr>
+              <tr><td><code>l14_cursed</code></td><td>Cursed</td><td class="num">48</td><td class="num">15</td><td class="num">33</td><td><code>python3 tools/level_textures.py l14_cursed --remaining</code></td></tr>
+              <tr><td><code>l15_armory</code></td><td>Armory</td><td class="num">69</td><td class="num">26</td><td class="num">43</td><td><code>python3 tools/level_textures.py l15_armory --remaining</code></td></tr>
+              <tr><td><code>l16_frontline</code></td><td>Frontline</td><td class="num">106</td><td class="num">42</td><td class="num">64</td><td><code>python3 tools/level_textures.py l16_frontline --remaining</code></td></tr>
+              <tr><td><code>l17_trolley_combat</code></td><td>Trolley Combat</td><td class="num">79</td><td class="num">24</td><td class="num">55</td><td><code>python3 tools/level_textures.py l17_trolley_combat --remaining</code></td></tr>
+              <tr><td><code>l18_depot</code></td><td>Depot</td><td class="num">55</td><td class="num">14</td><td class="num">41</td><td><code>python3 tools/level_textures.py l18_depot --remaining</code></td></tr>
+              <tr><td><code>l19_defence</code></td><td>Defense</td><td class="num">160</td><td class="num">45</td><td class="num">115</td><td><code>python3 tools/level_textures.py l19_defence --remaining</code></td></tr>
+              <tr><td><code>l21_nazi_outpost</code></td><td>Outpost</td><td class="num">96</td><td class="num">26</td><td class="num">70</td><td><code>python3 tools/level_textures.py l21_nazi_outpost --remaining</code></td></tr>
+              <tr><td><code>l22_black</code></td><td>Black Station</td><td class="num">163</td><td class="num">47</td><td class="num">116</td><td><code>python3 tools/level_textures.py l22_black --remaining</code></td></tr>
+              <tr><td><code>l23_polis</code></td><td>Polis</td><td class="num">97</td><td class="num">33</td><td class="num">64</td><td><code>python3 tools/level_textures.py l23_polis --remaining</code></td></tr>
+              <tr><td><code>l24_alley</code></td><td>Alley</td><td class="num">189</td><td class="num">43</td><td class="num">146</td><td><code>python3 tools/level_textures.py l24_alley --remaining</code></td></tr>
+              <tr><td><code>l26_depository</code></td><td>Depository (Library)</td><td class="num">135</td><td class="num">39</td><td class="num">96</td><td><code>python3 tools/level_textures.py l26_depository --remaining</code></td></tr>
+              <tr><td><code>l27_archives</code></td><td>Archives</td><td class="num">76</td><td class="num">25</td><td class="num">51</td><td><code>python3 tools/level_textures.py l27_archives --remaining</code></td></tr>
+              <tr><td><code>l28_driving</code></td><td>Driving to Sparta</td><td class="num">123</td><td class="num">26</td><td class="num">97</td><td><code>python3 tools/level_textures.py l28_driving --remaining</code></td></tr>
+              <tr><td><code>l30_darkstar</code></td><td>Dark Star (D6 Approach)</td><td class="num">32</td><td class="num">10</td><td class="num">22</td><td><code>python3 tools/level_textures.py l30_darkstar --remaining</code></td></tr>
+              <tr><td><code>l32_cave</code></td><td>Biomass Cave</td><td class="num">136</td><td class="num">48</td><td class="num">88</td><td><code>python3 tools/level_textures.py l32_cave --remaining</code></td></tr>
+              <tr><td><code>l33_d6</code></td><td>D6</td><td class="num">63</td><td class="num">23</td><td class="num">40</td><td><code>python3 tools/level_textures.py l33_d6 --remaining</code></td></tr>
+              <tr><td><code>l36_ostankino</code></td><td>Ostankino Tower</td><td class="num">119</td><td class="num">81</td><td class="num">38</td><td><code>python3 tools/level_textures.py l36_ostankino --remaining</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section id="extraction" class="ws-section" data-tag="4" data-label="[4] extract">
+      <div class="ws-head">
+        <h2>[4] extract — read-only vfx/vfs asset discovery</h2>
+        <p>Zero third-party unpackers. Four Python modules read Metro 2033 Redux archives in memory and cache only targeted surfaces.</p>
+      </div>
+
+      <div class="tile-4">
+        <article class="win">
+          <div class="win-bar"><span class="win-title">01 tools/find_game.py</span></div>
+          <div class="win-body">
+            Reads <code>METRO_GAME_DIR</code> or parses Steam <code>libraryfolders.vdf</code> across Linux (native, Flatpak, Snap, <code>/mnt/*</code>), macOS, and Windows, plus GOG &amp; Epic folders. Verifies <code>content.vfx</code>.
           </div>
-        </details>
+        </article>
+        <article class="win">
+          <div class="win-bar"><span class="win-title">02 tools/vfx.py</span></div>
+          <div class="win-body">
+            Parses the XOR-obfuscated directory tree in <code>content.vfx</code>, caches the index locally, and decompresses 64 KiB rolling-dictionary LZ4 blocks from <code>content.vfs*</code> via <code>liblz4</code> or <code>lz4.block</code>.
+          </div>
+        </article>
+        <article class="win">
+          <div class="win-bar"><span class="win-title">03 tools/mdl.py</span></div>
+          <div class="win-body">
+            Unpacks Crunch (<code>.512c/.1024c/.2048c</code>) and decodes BC1 (with 1-bit punch-through alpha) and BC3 via <code>texture2ddecoder</code>, plus parses <code>.bin</code> sidecars for <code>_bump</code>, detail map, and tile multipliers.
+          </div>
+        </article>
+        <article class="win">
+          <div class="win-bar"><span class="win-title">04 tools/level_textures.py</span></div>
+          <div class="win-body">
+            Reads chunk-2 material tables and <code>level.geom_pc</code> triangle UVs to compute physical repeat metres (<code>m</code>) and visible area (m²), excluding humans, monsters, weapons, UI, and particles.
+          </div>
+        </article>
       </div>
     </section>
 
-    <section id="extraction" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <h2>4. Asset Discovery &amp; Read-Only Extraction Pipeline</h2>
-          <p>Zero third-party unpackers needed. Four small Python modules read Metro 2033 Redux's archives in memory and cache only the textures you target.</p>
-        </div>
+    <section id="pipeline" class="ws-section" data-tag="5" data-label="[5] pbr">
+      <div class="ws-head">
+        <h2>[5] pbr — 5-step 4k synthesis workflow</h2>
+        <p>Original texture supplies <strong>layout, stains, and coarse colour</strong>; CC0 photogrammetry scans (Poly Haven &amp; ambientCG) supply 4K micro-relief, roughness, pores, cracks, and weave.</p>
+      </div>
 
-        <div class="steps-grid">
-          <article class="step-card">
-            <div class="step-num">01</div>
-            <h3>Locate Install (<code>tools/find_game.py</code>)</h3>
-            <p>Reads <code>METRO_GAME_DIR</code> or parses Steam <code>libraryfolders.vdf</code> across Linux (native, Flatpak, Snap, <code>/mnt/*</code>), macOS, and Windows, plus GOG &amp; Epic folders. Verifies <code>content.vfx</code> exists.</p>
-          </article>
-          <article class="step-card">
-            <div class="step-num">02</div>
-            <h3>VFX/VFS Reader (<code>tools/vfx.py</code>)</h3>
-            <p>Parses the XOR-obfuscated directory tree in <code>content.vfx</code>, caches the index locally, and decompresses 64 KiB rolling-dictionary LZ4 blocks from <code>content.vfs*</code> using <code>liblz4</code> or Python <code>lz4.block</code>.</p>
-          </article>
-          <article class="step-card">
-            <div class="step-num">03</div>
-            <h3>Texture Decoder (<code>tools/mdl.py</code>)</h3>
-            <p>Unpacks Crunch (<code>.512c/.1024c/.2048c</code>) and decodes BC1 (including 1-bit punch-through alpha) and BC3 via <code>texture2ddecoder</code>, plus parses <code>.bin</code> sidecars for <code>_bump</code>, detail texture, and tile repeat multipliers.</p>
-          </article>
-          <article class="step-card">
-            <div class="step-num">04</div>
-            <h3>Level Scanner (<code>tools/level_textures.py</code>)</h3>
-            <p>Reads each level's chunk-2 material table and <code>level.geom_pc</code> triangle UVs to measure real-world metres per tile repeat (<code>m</code>) and visible area ($m^2$), excluding all human, monster, weapon, UI, and particle assets.</p>
-          </article>
+      <div class="tile-5">
+        <div class="win">
+          <div class="win-bar"><span class="win-title">1/5 target</span></div>
+          <div class="win-body">Reproduce diffuse &times; tiled detail map, gloss, and height from <code>content.vfx</code>. Auto-detect seamless tiling.</div>
+        </div>
+        <div class="win">
+          <div class="win-bar"><span class="win-title">2/5 lab-seg</span></div>
+          <div class="win-body">Split multi-material surfaces by sRGB key colours (<code>keys.py</code>), breaking borders crisply along scan height.</div>
+        </div>
+        <div class="win">
+          <div class="win-bar"><span class="win-title">3/5 8ch-quilt</span></div>
+          <div class="win-body">Tile CC0 scans at real physical metres via precomputed FFT correlation + Numba minimum-error seam cuts.</div>
+        </div>
+        <div class="win">
+          <div class="win-bar"><span class="win-title">4/5 coarse*fine</span></div>
+          <div class="win-body">Fuse original macro colour &amp; cracks with scan micro-albedo, gloss-steered roughness, and metallic masks.</div>
+        </div>
+        <div class="win">
+          <div class="win-bar"><span class="win-title">5/5 nrm+ao</span></div>
+          <div class="win-body">Compute OpenGL <code>+Y</code> normals &amp; 3-scale cavity AO; write 4K PNGs in parallel + GGX <code>preview.jpg</code>.</div>
         </div>
       </div>
-    </section>
 
-    <section id="pipeline" class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>5. The 5-Step 4K PBR Synthesis Workflow</h2>
-          <p>The original texture dictates <strong>layout, mood, stains, and coarse colour</strong>. Real CC0 photogrammetry scans (Poly Haven &amp; ambientCG) supply 4K micro-relief, roughness, pores, cracks, and weave.</p>
-        </div>
-
-        <div class="pipeline-flow">
-          <div class="flow-node">
-            <div class="flow-tag">STEP 1</div>
-            <h4>In-Game Target</h4>
-            <p>Reproduce diffuse &times; tiled detail map, gloss, and height from <code>content.vfx</code>. Auto-detect seamless tiling.</p>
+      <div class="tile-2 mt-sm">
+        <div class="win">
+          <div class="win-bar">
+            <span class="win-title">recipes — world/recipes.py</span>
+            <a class="btn-mini" href="GUIDE.md">[GUIDE.md]</a>
           </div>
-          <div class="flow-arrow" aria-hidden="true">&rarr;</div>
-          <div class="flow-node">
-            <div class="flow-tag">STEP 2</div>
-            <h4>LAB Segmentation</h4>
-            <p>Split multi-material surfaces by sRGB key colours (from <code>keys.py</code>), breaking borders crisply along scan height.</p>
-          </div>
-          <div class="flow-arrow" aria-hidden="true">&rarr;</div>
-          <div class="flow-node">
-            <div class="flow-tag">STEP 3</div>
-            <h4>Packed 8-Ch Quilting</h4>
-            <p>Tile CC0 scans at true physical metres via precomputed FFT correlation + Numba minimum-error seam cuts.</p>
-          </div>
-          <div class="flow-arrow" aria-hidden="true">&rarr;</div>
-          <div class="flow-node">
-            <div class="flow-tag">STEP 4</div>
-            <h4>Coarse &times; Fine PBR</h4>
-            <p>Fuse original macro colour &amp; real cracks with scan micro-albedo, gloss-steered roughness, and metallic masks.</p>
-          </div>
-          <div class="flow-arrow" aria-hidden="true">&rarr;</div>
-          <div class="flow-node">
-            <div class="flow-tag">STEP 5</div>
-            <h4>Height, Normals, AO</h4>
-            <p>Compute OpenGL <code>+Y</code> normals &amp; 3-scale cavity AO; save 4K PNGs in parallel + GGX <code>preview.jpg</code>.</p>
-          </div>
-        </div>
-
-        <div class="two-col mt-lg">
-          <div class="card">
-            <div class="card-bar">
-              <span class="card-title">Example Recipes (<code>world/recipes.py</code>)</span>
-              <a class="btn-mini" href="GUIDE.md">Full DSL Docs</a>
-            </div>
-            <pre class="code-block"># Single-material poured concrete wall (8.0 m repeat)
+          <pre class="code-block"># Single-material poured concrete wall (8.0 m repeat)
 t("concrete_fontan_01", "concrete", 8.0, CW(76, 72, 67), relief=0.03)
 
 # Two-material floor: damaged concrete + crusted snow (7.0 m repeat)
@@ -438,16 +443,16 @@ t("door_9", "door", 3.4,
   W(108, 84, 60, box=[(0.51, 0, 1, 1)]),
   relief=0.015, rag=0.2, sharp=1.0)
 
-# Multiplicative wallmark stain -> alpha-blended PBR
+# Multiplicative wallmark stain -&gt; alpha-blended PBR
 t("wm_potek_01", "wm", 8.0, PW(95, 73, 54), relief=0.005, mul=1)</pre>
-          </div>
+        </div>
 
-          <div class="card">
-            <div class="card-bar">
-              <span class="card-title">Author &amp; Verify Loop</span>
-              <button class="btn-mini copy-btn" data-copy-target="loop-cmd" type="button">Copy</button>
-            </div>
-            <pre id="loop-cmd" class="code-block"># 1. Inspect target texture key colors, tiling, gloss
+        <div class="win">
+          <div class="win-bar">
+            <span class="win-title">sh — author &amp; verify loop</span>
+            <button class="btn-mini copy-btn" data-copy-target="loop-cmd" type="button">[copy]</button>
+          </div>
+          <pre id="loop-cmd" class="code-block"># 1. Inspect target texture key colors, tiling, gloss
 python3 world/keys.py concrete/concrete_opalubka_uniq
 
 # 2. Add recipe line to world/recipes.py, then fast 2K preview (~3-5 s)
@@ -461,28 +466,26 @@ python3 world/batch.py --n 4096 --profile eco --resume concrete_opalubka_uniq
 
 # 5. Browse everything locally at http://127.0.0.1:8035/
 python3 world/page.py</pre>
-          </div>
         </div>
       </div>
     </section>
 
-    <section id="code" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <h2>6. Complete Sanitized Source Code Browser</h2>
-          <p>Every file actually used by the pipeline — cleaned of all personal paths, made GPU-agnostic, and fetchable directly via raw HTTP GET or bundled inside <a href="metro-world-textures-kit.tar.gz"><code>metro-world-textures-kit.tar.gz</code></a>.</p>
-        </div>
+    <section id="code" class="ws-section" data-tag="6" data-label="[6] src">
+      <div class="ws-head">
+        <h2>[6] src — sanitized source code browser</h2>
+        <p>Every script used by the pipeline — zero personal paths, GPU-agnostic, fetchable raw over HTTP or inside <a href="metro-world-textures-kit.tar.gz"><code>metro-world-textures-kit.tar.gz</code></a>.</p>
+      </div>
 
+      <div class="win code-win">
         <div class="code-browser">
           <div class="code-sidebar">
             <div class="code-tabs" role="tablist">
-              <button class="tab-btn active" data-cat="all" type="button">All</button>
-              <button class="tab-btn" data-cat="docs" type="button">Docs</button>
-              <button class="tab-btn" data-cat="tools" type="button">Tools</button>
-              <button class="tab-btn" data-cat="world" type="button">World</button>
+              <button class="tab-btn active" data-cat="all" type="button">all</button>
+              <button class="tab-btn" data-cat="docs" type="button">docs</button>
+              <button class="tab-btn" data-cat="tools" type="button">tools</button>
+              <button class="tab-btn" data-cat="world" type="button">world</button>
             </div>
             <div id="file-list" class="file-list">
-              <!-- Populated by app.js; direct links below for non-JS crawlers/agents -->
               <a class="file-item" href="AGENT.md"><span>AGENT.md</span><small>Agent playbook</small></a>
               <a class="file-item" href="GUIDE.md"><span>GUIDE.md</span><small>Recipe &amp; PBR guide</small></a>
               <a class="file-item" href="llms.txt"><span>llms.txt</span><small>LLM index</small></a>
@@ -504,14 +507,14 @@ python3 world/page.py</pre>
           </div>
 
           <div class="code-viewer">
-            <div class="card-bar">
-              <div>
-                <span id="viewer-path" class="card-title">code/world/backend.py</span>
+            <div class="win-bar">
+              <div class="viewer-head-l">
+                <span id="viewer-path" class="win-title">code/world/backend.py</span>
                 <span id="viewer-meta" class="viewer-meta"></span>
               </div>
-              <div class="viewer-actions">
-                <button id="viewer-copy" class="btn-mini" type="button">Copy File</button>
-                <a id="viewer-raw" class="btn-mini" href="code/world/backend.py" target="_blank" rel="noopener">Open Raw</a>
+              <div class="win-actions">
+                <button id="viewer-copy" class="btn-mini" type="button">[copy]</button>
+                <a id="viewer-raw" class="btn-mini" href="code/world/backend.py" target="_blank" rel="noopener">[raw]</a>
               </div>
             </div>
             <div id="viewer-desc" class="viewer-desc">Select any file on the left to inspect its full source code.</div>
@@ -521,51 +524,47 @@ python3 world/page.py</pre>
       </div>
     </section>
 
-    <section id="contribute" class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>7. Packaging &amp; Sharing Your Textures Back</h2>
-          <p>Keep contributions clean, small, and legally safe — only original recipes and newly synthesized PBR maps.</p>
+    <section id="contribute" class="ws-section" data-tag="7" data-label="[7] submit">
+      <div class="ws-head">
+        <h2>[7] submit — packaging &amp; sharing rules</h2>
+        <p>Keep submissions small and clean — only original recipes and newly synthesized PBR maps.</p>
+      </div>
+
+      <div class="tile-2">
+        <div class="win">
+          <div class="win-bar"><span class="win-title fg-green">+ include when submitting</span></div>
+          <ul class="checklist">
+            <li>New recipe lines from <code>world/recipes.py</code> (plus any new CC0 Poly Haven / ambientCG scan IDs).</li>
+            <li><code>world/out/&lt;name&gt;/BaseColor.png</code> (4096×4096 sRGB, RGBA if cutout/blend)</li>
+            <li><code>world/out/&lt;name&gt;/Normal.png</code> (4096×4096 OpenGL +Y up)</li>
+            <li><code>world/out/&lt;name&gt;/ORM.png</code> (4096×4096: R=AO, G=Roughness, B=Metallic)</li>
+            <li><code>world/out/&lt;name&gt;/Height.png</code> (2048×2048 16-bit grayscale)</li>
+            <li><code>world/out/&lt;name&gt;/info.json</code> and <code>preview.jpg</code></li>
+          </ul>
         </div>
 
-        <div class="two-col">
-          <div class="card">
-            <div class="card-bar"><span class="card-title accent-teal">Include When Submitting</span></div>
-            <ul class="checklist">
-              <li>Your new recipe lines from <code>world/recipes.py</code> (plus any new CC0 Poly Haven / ambientCG scan IDs).</li>
-              <li><code>world/out/&lt;name&gt;/BaseColor.png</code> (4096×4096 sRGB, RGBA if cutout/blend)</li>
-              <li><code>world/out/&lt;name&gt;/Normal.png</code> (4096×4096 OpenGL +Y up)</li>
-              <li><code>world/out/&lt;name&gt;/ORM.png</code> (4096×4096: R=AO, G=Roughness, B=Metallic)</li>
-              <li><code>world/out/&lt;name&gt;/Height.png</code> (2048×2048 16-bit grayscale)</li>
-              <li><code>world/out/&lt;name&gt;/info.json</code> and <code>preview.jpg</code></li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <div class="card-bar"><span class="card-title accent-amber">Never Include</span></div>
-            <ul class="checklist checklist-warn">
-              <li><strong>Never</strong> share <code>world/src/*.npz</code> (extracted original game diffuse/bump/detail maps).</li>
-              <li><strong>Never</strong> share any file from your Metro 2033 Redux installation directory.</li>
-              <li><strong>Never</strong> commit <code>assets/ph/</code> or <code>assets/acg/</code> scan downloads (anyone can re-fetch via <code>world/fetch.py</code>).</li>
-              <li><strong>Never</strong> include character/monster textures (<code>act/</code>, <code>act34/</code>) — stick to world architectural &amp; environment surfaces.</li>
-            </ul>
-          </div>
+        <div class="win">
+          <div class="win-bar"><span class="win-title fg-red">! never include</span></div>
+          <ul class="checklist checklist-warn">
+            <li><strong>Never</strong> share <code>world/src/*.npz</code> (extracted original game diffuse/bump/detail maps).</li>
+            <li><strong>Never</strong> share any file from your Metro 2033 Redux installation directory.</li>
+            <li><strong>Never</strong> commit <code>assets/ph/</code> or <code>assets/acg/</code> downloads (re-fetched via <code>world/fetch.py</code>).</li>
+            <li><strong>Never</strong> include character/monster textures (<code>act/</code>, <code>act34/</code>) — world environment surfaces only.</li>
+          </ul>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span>Metro 2033 Redux Community World Texture Kit · Strictly Read-Only on Game Installs · CC0 Photogrammetry Driven</span>
-      <span class="footer-links">
-        <a href="AGENT.md">AGENT.md</a>
-        <a href="GUIDE.md">GUIDE.md</a>
-        <a href="llms.txt">llms.txt</a>
-        <a href="data/levels.json">levels.json</a>
-        <a href="metro-world-textures-kit.tar.gz">kit.tar.gz</a>
-      </span>
-    </div>
+  <footer class="dwm-footer">
+    <span>metro2033-world-textures · strictly read-only on game installs · CC0 photogrammetry</span>
+    <span class="footer-links">
+      <a href="AGENT.md">AGENT.md</a> |
+      <a href="GUIDE.md">GUIDE.md</a> |
+      <a href="llms.txt">llms.txt</a> |
+      <a href="data/levels.json">levels.json</a> |
+      <a href="metro-world-textures-kit.tar.gz">kit.tar.gz</a>
+    </span>
   </footer>
 
   <script src="app.js"></script>
